@@ -1,0 +1,325 @@
+- generic [ref=f1e5]:
+  - navigation [ref=f1e6]:
+    - generic [ref=f1e7]:
+      - link "Ryan castillo" [ref=f1e8] [cursor=pointer]:
+        - /url: "#home"
+      - list [ref=f1e9]:
+        - listitem [ref=f1e10]:
+          - link "Home" [ref=f1e11] [cursor=pointer]:
+            - /url: "#home"
+        - listitem [ref=f1e12]:
+          - link "Work" [ref=f1e13] [cursor=pointer]:
+            - /url: "#work"
+        - listitem [ref=f1e14]:
+          - link "Skills" [ref=f1e15] [cursor=pointer]:
+            - /url: "#skills"
+        - listitem [ref=f1e16]:
+          - link "Education" [ref=f1e17] [cursor=pointer]:
+            - /url: "#education"
+        - listitem [ref=f1e18]:
+          - link "Contact" [ref=f1e19] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=f1e20]:
+        - button "Switch to light mode" [ref=f1e21]
+        - link "Let's talk" [ref=f1e28] [cursor=pointer]:
+          - /url: "#contact"
+  - main [ref=f1e29]:
+    - generic [ref=f1e30]:
+      - generic [ref=f1e31]:
+        - generic [ref=f1e32]: Available for work
+        - paragraph [ref=f1e35]:
+          - text: Hi, I'm
+          - generic [ref=f1e36]: Ryan Ch
+        - heading "Backend Web Developer building clean, reliable products." [level=1] [ref=f1e38]:
+          - generic [ref=f1e39]: Backend
+          - text: Web Developerbuilding clean, reliable products.
+        - paragraph [ref=f1e41]: I build responsive web applications while continuously learning modern web development, from designing user interfaces to building backend functionality.
+        - generic [ref=f1e42]:
+          - button "Hire me" [ref=f1e43]
+          - button "View resume" [ref=f1e46]
+      - generic [ref=f1e49]:
+        - img "Portrait of Ryan castillo, a full-stack engineer, in a clean studio setting." [ref=f1e50]
+        - generic [ref=f1e51]: Fresh Graduate
+    - generic [ref=f1e54]:
+      - generic [ref=f1e55]:
+        - heading "Skills" [level=2] [ref=f1e56]
+        - paragraph [ref=f1e57]: Hover or tap a language to see the tools I pair with it.
+      - generic [ref=f1e58]:
+        - generic [ref=f1e59]:
+          - button "HTML 9/10" [pressed] [ref=f1e60]:
+            - generic [ref=f1e61]: HTML
+            - generic [ref=f1e65]: 9/10
+          - button "CSS 8/10" [ref=f1e68]:
+            - generic [ref=f1e69]: CSS
+            - generic [ref=f1e73]: 8/10
+          - button "JavaScript 8/10" [ref=f1e76]:
+            - generic [ref=f1e77]: JavaScript
+            - generic [ref=f1e81]: 8/10
+          - button "PHP 6/10" [ref=f1e84]:
+            - generic [ref=f1e85]: PHP
+            - generic [ref=f1e89]: 6/10
+          - button "MYSQL 6/10" [ref=f1e92]:
+            - generic [ref=f1e93]: MYSQL
+            - generic [ref=f1e97]: 6/10
+        - generic [ref=f1e102]:
+          - generic [ref=f1e103]: HTML
+          - generic [ref=f1e107]: 9/10
+    - generic [ref=f1e110]:
+      - generic [ref=f1e111]:
+        - heading "Selected work" [level=2] [ref=f1e112]
+        - paragraph [ref=f1e113]: Auto-scrolls — hover to pause. Shift + wheel, drag the bar, or use the arrows.
+      - region "Selected projects" [ref=f1e114]:
+        - link "View AI-Powered Judging & Tabulation System (opens in a new tab)" [ref=f1e115] [cursor=pointer]:
+          - /url: https://tabulation-chi.vercel.app/
+          - generic [ref=f1e116]:
+            - img "A modern judging and tabulation system designed to simplify competition scoring. It allows administrators to configure contestants and judging criteria while providing judges with an intuitive interface for submitting scores and automatically calculating final results." [ref=f1e118]
+            - generic [ref=f1e121]: 1 / 3
+            - button "Previous image" [ref=f1e122]
+            - button "Next image" [ref=f1e125]
+            - generic [ref=f1e128]:
+              - button "Go to image 1" [ref=f1e129]
+              - button "Go to image 2" [ref=f1e130]
+              - button "Go to image 3" [ref=f1e131]
+          - generic [ref=f1e132]:
+            - generic [ref=f1e134]:
+              - paragraph [ref=f1e135]: Tabulation
+              - heading "AI-Powered Judging & Tabulation System" [level=3] [ref=f1e136]
+            - generic [ref=f1e141]:
+              - generic [ref=f1e142]: React
+              - generic [ref=f1e145]: Node.js
+              - generic [ref=f1e148]: Express
+              - generic [ref=f1e151]: SQL
+            - generic [ref=f1e152]:
+              - generic [ref=f1e153]: View project
+              - button "View source code for AI-Powered Judging & Tabulation System on GitHub (opens in a new tab)" [ref=f1e157]: View source code
+        - link "View Plant Aid (opens in a new tab)" [ref=f1e161] [cursor=pointer]:
+          - /url: https://plant-aid-omega.vercel.app/
+          - generic [ref=f1e162]:
+            - img "Minimalist dark UI dashboard with thin borders and data visualizations, arranged on a Swiss-grid layout." [ref=f1e164]
+            - generic [ref=f1e166]: 1 / 2
+            - button "Previous image" [ref=f1e167]
+            - button "Next image" [ref=f1e170]
+            - generic [ref=f1e173]:
+              - button "Go to image 1" [ref=f1e174]
+              - button "Go to image 2" [ref=f1e175]
+          - generic [ref=f1e176]:
+            - generic [ref=f1e178]:
+              - paragraph [ref=f1e179]: Plant Detected System
+              - heading "Plant Aid" [level=3] [ref=f1e180]
+            - generic [ref=f1e185]:
+              - generic [ref=f1e186]: React
+              - generic [ref=f1e189]: Firebase
+              - generic [ref=f1e190]: Firestore
+            - generic [ref=f1e191]:
+              - generic [ref=f1e192]: View project
+              - button "View source code for Plant Aid on GitHub (opens in a new tab)" [ref=f1e196]: View source code
+        - link "View Job Tracker (opens in a new tab)" [ref=f1e200] [cursor=pointer]:
+          - /url: https://plant-aid-omega.vercel.app/
+          - img "Job Tracker — preview coming soon" [ref=f1e202]:
+            - generic [ref=f1e211]: Preview coming soon
+          - generic [ref=f1e212]:
+            - generic [ref=f1e214]:
+              - paragraph [ref=f1e215]: Job Tracker with AI generator Resume
+              - heading "Job Tracker" [level=3] [ref=f1e216]
+            - generic [ref=f1e221]:
+              - generic [ref=f1e222]: React
+              - generic [ref=f1e225]: Node.js
+              - generic [ref=f1e228]: Express
+              - generic [ref=f1e231]: SQL
+            - generic [ref=f1e232]:
+              - generic [ref=f1e233]: View project
+              - button "View source code for Job Tracker on GitHub (opens in a new tab)" [ref=f1e237]: View source code
+        - link "View Oakwoord School Management System (opens in a new tab)" [ref=f1e241] [cursor=pointer]:
+          - /url: https://plant-aid-omega.vercel.app/
+          - img "Oakwoord School Management System — preview coming soon" [ref=f1e243]:
+            - generic [ref=f1e252]: Preview coming soon
+          - generic [ref=f1e253]:
+            - generic [ref=f1e255]:
+              - paragraph [ref=f1e256]: School Management System
+              - heading "Oakwoord School Management System" [level=3] [ref=f1e257]
+            - generic [ref=f1e262]:
+              - generic [ref=f1e263]: React
+              - generic [ref=f1e266]: Firebase
+              - generic [ref=f1e267]: Firestore
+            - generic [ref=f1e268]:
+              - generic [ref=f1e269]: View project
+              - button "Source code for Oakwoord School Management System — add the GitHub URL in projects.js" [disabled] [ref=f1e273]: View source code
+        - link "View Taskora (opens in a new tab)" [ref=f1e277] [cursor=pointer]:
+          - /url: ""
+          - generic [ref=f1e278]:
+            - img "Minimalist dark UI dashboard with thin borders and data visualizations, arranged on a Swiss-grid layout." [ref=f1e280]
+            - generic [ref=f1e282]: 1 / 2
+            - button "Previous image" [ref=f1e283]
+            - button "Next image" [ref=f1e286]
+            - generic [ref=f1e289]:
+              - button "Go to image 1" [ref=f1e290]
+              - button "Go to image 2" [ref=f1e291]
+          - generic [ref=f1e292]:
+            - generic [ref=f1e294]:
+              - paragraph [ref=f1e295]: Personal Task Management
+              - heading "Taskora" [level=3] [ref=f1e296]
+            - generic [ref=f1e301]:
+              - generic [ref=f1e302]: React
+              - generic [ref=f1e305]: Node.js
+              - generic [ref=f1e308]: Express
+              - generic [ref=f1e311]: Prisma
+              - generic [ref=f1e314]: MYSQL
+            - generic [ref=f1e317]:
+              - generic [ref=f1e318]: View project
+              - button "View source code for Taskora on GitHub (opens in a new tab)" [ref=f1e322]: View source code
+        - generic [ref=f1e326]:
+          - link "View AI-Powered Judging & Tabulation System (opens in a new tab)" [ref=f1e327] [cursor=pointer]:
+            - /url: https://tabulation-chi.vercel.app/
+            - generic [ref=f1e328]:
+              - img "A modern judging and tabulation system designed to simplify competition scoring. It allows administrators to configure contestants and judging criteria while providing judges with an intuitive interface for submitting scores and automatically calculating final results." [ref=f1e330]
+              - generic [ref=f1e333]: 1 / 3
+              - button "Previous image" [ref=f1e334]
+              - button "Next image" [ref=f1e337]
+              - generic [ref=f1e340]:
+                - button "Go to image 1" [ref=f1e341]
+                - button "Go to image 2" [ref=f1e342]
+                - button "Go to image 3" [ref=f1e343]
+            - generic [ref=f1e344]:
+              - generic [ref=f1e346]:
+                - paragraph [ref=f1e347]: Tabulation
+                - heading "AI-Powered Judging & Tabulation System" [level=3] [ref=f1e348]
+              - generic [ref=f1e353]:
+                - generic [ref=f1e354]: React
+                - generic [ref=f1e357]: Node.js
+                - generic [ref=f1e360]: Express
+                - generic [ref=f1e363]: SQL
+              - generic [ref=f1e364]:
+                - generic [ref=f1e365]: View project
+                - button "View source code for AI-Powered Judging & Tabulation System on GitHub (opens in a new tab)" [ref=f1e369]: View source code
+          - link "View Plant Aid (opens in a new tab)" [ref=f1e373] [cursor=pointer]:
+            - /url: https://plant-aid-omega.vercel.app/
+            - generic [ref=f1e374]:
+              - img "Minimalist dark UI dashboard with thin borders and data visualizations, arranged on a Swiss-grid layout." [ref=f1e376]
+              - generic [ref=f1e378]: 1 / 2
+              - button "Previous image" [ref=f1e379]
+              - button "Next image" [ref=f1e382]
+              - generic [ref=f1e385]:
+                - button "Go to image 1" [ref=f1e386]
+                - button "Go to image 2" [ref=f1e387]
+            - generic [ref=f1e388]:
+              - generic [ref=f1e390]:
+                - paragraph [ref=f1e391]: Plant Detected System
+                - heading "Plant Aid" [level=3] [ref=f1e392]
+              - generic [ref=f1e397]:
+                - generic [ref=f1e398]: React
+                - generic [ref=f1e401]: Firebase
+                - generic [ref=f1e402]: Firestore
+              - generic [ref=f1e403]:
+                - generic [ref=f1e404]: View project
+                - button "View source code for Plant Aid on GitHub (opens in a new tab)" [ref=f1e408]: View source code
+          - link "View Job Tracker (opens in a new tab)" [ref=f1e412] [cursor=pointer]:
+            - /url: https://plant-aid-omega.vercel.app/
+            - img "Job Tracker — preview coming soon" [ref=f1e414]:
+              - generic [ref=f1e423]: Preview coming soon
+            - generic [ref=f1e424]:
+              - generic [ref=f1e426]:
+                - paragraph [ref=f1e427]: Job Tracker with AI generator Resume
+                - heading "Job Tracker" [level=3] [ref=f1e428]
+              - generic [ref=f1e433]:
+                - generic [ref=f1e434]: React
+                - generic [ref=f1e437]: Node.js
+                - generic [ref=f1e440]: Express
+                - generic [ref=f1e443]: SQL
+              - generic [ref=f1e444]:
+                - generic [ref=f1e445]: View project
+                - button "View source code for Job Tracker on GitHub (opens in a new tab)" [ref=f1e449]: View source code
+          - link "View Oakwoord School Management System (opens in a new tab)" [ref=f1e453] [cursor=pointer]:
+            - /url: https://plant-aid-omega.vercel.app/
+            - img "Oakwoord School Management System — preview coming soon" [ref=f1e455]:
+              - generic [ref=f1e464]: Preview coming soon
+            - generic [ref=f1e465]:
+              - generic [ref=f1e467]:
+                - paragraph [ref=f1e468]: School Management System
+                - heading "Oakwoord School Management System" [level=3] [ref=f1e469]
+              - generic [ref=f1e474]:
+                - generic [ref=f1e475]: React
+                - generic [ref=f1e478]: Firebase
+                - generic [ref=f1e479]: Firestore
+              - generic [ref=f1e480]:
+                - generic [ref=f1e481]: View project
+                - button "Source code for Oakwoord School Management System — add the GitHub URL in projects.js" [disabled] [ref=f1e485]: View source code
+          - link "View Taskora (opens in a new tab)" [ref=f1e489] [cursor=pointer]:
+            - /url: ""
+            - generic [ref=f1e490]:
+              - img "Minimalist dark UI dashboard with thin borders and data visualizations, arranged on a Swiss-grid layout." [ref=f1e492]
+              - generic [ref=f1e494]: 1 / 2
+              - button "Previous image" [ref=f1e495]
+              - button "Next image" [ref=f1e498]
+              - generic [ref=f1e501]:
+                - button "Go to image 1" [ref=f1e502]
+                - button "Go to image 2" [ref=f1e503]
+            - generic [ref=f1e504]:
+              - generic [ref=f1e506]:
+                - paragraph [ref=f1e507]: Personal Task Management
+                - heading "Taskora" [level=3] [ref=f1e508]
+              - generic [ref=f1e513]:
+                - generic [ref=f1e514]: React
+                - generic [ref=f1e517]: Node.js
+                - generic [ref=f1e520]: Express
+                - generic [ref=f1e523]: Prisma
+                - generic [ref=f1e526]: MYSQL
+              - generic [ref=f1e529]:
+                - generic [ref=f1e530]: View project
+                - button "View source code for Taskora on GitHub (opens in a new tab)" [ref=f1e534]: View source code
+      - generic [ref=f1e538]:
+        - button "Previous project" [ref=f1e539]
+        - button "Next project" [ref=f1e543]
+    - generic [ref=f1e546]:
+      - heading "Education" [level=3] [ref=f1e548]
+      - button "[2023] – [2027] BS in Information Technology Sta. Teresa College" [ref=f1e552] [cursor=pointer]:
+        - generic [ref=f1e553]:
+          - generic [ref=f1e554]: "[2023] – [2027]"
+          - heading "BS in Information Technology" [level=4] [ref=f1e555]
+        - generic [ref=f1e556]: Sta. Teresa College
+    - generic [ref=f1e561]:
+      - generic [ref=f1e563]:
+        - heading "Let's Talk" [level=2] [ref=f1e564]
+        - paragraph [ref=f1e565]: Have a project in mind or want to work together? I'd love to hear from you.
+      - generic [ref=f1e566]:
+        - generic [ref=f1e568]:
+          - generic [ref=f1e569]:
+            - generic [ref=f1e570]:
+              - generic [ref=f1e571]: Name
+              - textbox "Name" [ref=f1e572]:
+                - /placeholder: Your name
+            - generic [ref=f1e573]:
+              - generic [ref=f1e574]: Email
+              - textbox "Email" [ref=f1e575]:
+                - /placeholder: you@example.com
+          - generic [ref=f1e576]:
+            - generic [ref=f1e577]: Message
+            - textbox "Message" [ref=f1e578]:
+              - /placeholder: Tell me about your project…
+          - button "Send message" [ref=f1e580]
+        - generic [ref=f1e585]:
+          - generic [ref=f1e591]:
+            - paragraph [ref=f1e592]: Email
+            - link "ryanchristiancastillo0@gmail.com" [ref=f1e593] [cursor=pointer]:
+              - /url: mailto:ryanchristiancastillo0@gmail.com
+          - generic [ref=f1e598]:
+            - paragraph [ref=f1e599]: Phone
+            - link "09059335613" [ref=f1e600] [cursor=pointer]:
+              - /url: tel:09059335613
+          - generic [ref=f1e602]:
+            - paragraph [ref=f1e603]: Find me online
+            - generic [ref=f1e604]:
+              - link "Github" [ref=f1e605] [cursor=pointer]:
+                - /url: https://github.com/ryanchristiancastillo0-ai
+              - link "LinkedIn" [ref=f1e608] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/
+  - contentinfo [ref=f1e611]:
+    - generic [ref=f1e612]:
+      - generic [ref=f1e613]: Ryan castillo
+      - generic [ref=f1e614]: © 2026 Ryan castillo. All rights reserved.
+      - list [ref=f1e615]:
+        - listitem [ref=f1e616]:
+          - link "Github" [ref=f1e617] [cursor=pointer]:
+            - /url: https://github.com/ryanchristiancastillo0-ai
+        - listitem [ref=f1e620]:
+          - link "LinkedIn" [ref=f1e621] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/

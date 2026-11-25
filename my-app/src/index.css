@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+* {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+section[id] {
+  scroll-margin-top: 90px; /* offset for the fixed TopNavBar height */
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbars — thin, quiet, and driven by the active theme tokens
+   (--text-faint thumb, --accent on hover). Applies to the page and to any
+   horizontal / vertical scroller marked with .theme-scrollbar.
+   --------------------------------------------------------------------------- */
+
+/* Firefox */
+@supports (-moz-appearance: none) {
+  html,
+  .theme-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-faint) transparent;
+  }
+}
+
+/* WebKit / Blink */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+.theme-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.theme-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--text-faint);
+  background-clip: content-box;
+}
+
+.theme-scrollbar::-webkit-scrollbar-thumb:hover,
+.theme-scrollbar::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+}
+
+/* Theme change — circular reveal on the View Transitions snapshots. The live
+   page is not repainted during the animation, so this stays smooth. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal var(--wash-duration, 420ms)
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--wash-x, 50%) var(--wash-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--wash-max, 150vmax) at var(--wash-x, 50%) var(--wash-y, 50%)
+    );
+  }
+}
+
+/* Fallback for browsers without the View Transitions API — a single fading
+   layer. Only opacity animates, so it is cheap. */
+.theme-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background-color: var(--wash-old);
+  animation: theme-fade var(--wash-duration, 420ms) ease-out forwards;
+}
+
+@keyframes theme-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero dot-grid background (components/DotGridBackground.jsx).
+   Large-viewport units keep the height stable while mobile URL bars
+   show/hide, so the grid isn't rebuilt on every scroll.
+   --------------------------------------------------------------------------- */
+.dot-grid {
+  height: max(860px, 105vh);
+  height: max(860px, 105lvh);
+}
+
+/* Static stand-in used only when Canvas 2D is unavailable */
+.dot-grid-fallback {
+  background-image: radial-gradient(circle, var(--text-faint) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-position: center 14px;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
