@@ -22,7 +22,7 @@ export const SKILL_ICONS = {
   Bootstrap: { Icon: SiBootstrap, color: "#7952b3" },
   React: { Icon: SiReact, color: "#61dafb" },
   "Node.js": { Icon: SiNodedotjs, color: "#5fa04e" },
-  Express: { Icon: SiExpress, color: "#000000" },
+  Express: { Icon: SiExpress, color: "var(--text)" },
   Prisma: { Icon: SiPrisma, color: "#5a67d8" },
   Laravel: { Icon: SiLaravel, color: "#ff2d20" },
 MYSQL: { Icon: SiMysql, color: "#4479A1" },

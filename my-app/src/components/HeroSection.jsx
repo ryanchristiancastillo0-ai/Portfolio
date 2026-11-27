@@ -29,10 +29,11 @@ export default function HeroSection() {
       className="grid min-h-[640px] grid-cols-1 items-center gap-12 pt-8 md:grid-cols-12 md:gap-6"
     >
       <motion.div
-        style={{ y: textY, opacity: textOpacity }}
+        style={{ y: textY }}
         className="flex flex-col items-start gap-6 md:col-span-7"
       >
         <motion.div
+          style={{ opacity: textOpacity }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -45,6 +46,7 @@ export default function HeroSection() {
         </motion.div>
 
         <motion.p
+          style={{ opacity: textOpacity }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
@@ -54,6 +56,7 @@ export default function HeroSection() {
         </motion.p>
 
         <motion.h1
+          style={{ opacity: textOpacity }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -67,6 +70,7 @@ export default function HeroSection() {
         </motion.h1>
 
         <motion.p
+          style={{ opacity: textOpacity }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -86,31 +90,28 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="flex min-h-11 items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             Hire me
             <LuArrowRight size={16} aria-hidden="true" />
           </button>
 
-          
-        <button
-  type="button"
-  onClick={() => setResumeOpen(true)}
-  className="rounded-full border border-[var(--border)] px-6 py-3 text-sm font-medium text-[var(--text)] transition-all duration-300 hover:bg-[var(--bg-subtle)] hover:scale-105 hover:shadow-md active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
->
-  View resume
-</button>
+          <button
+            type="button"
+            onClick={() => setResumeOpen(true)}
+            className="min-h-11 rounded-full border border-[var(--accent)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text)] shadow-sm transition-all duration-300 hover:bg-[var(--bg-subtle)] hover:scale-105 hover:shadow-md active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            View resume
+          </button>
         </motion.div>
       </motion.div>
 
+      {/* Scroll parallax only — the card owns its entrance + tilt perspective */}
       <motion.div
         style={{ y: imageY }}
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="flex items-center justify-center md:col-span-5"
       >
-        <div style={{ perspective: "1200px" }} className="w-full max-w-[380px]">
+        <div className="w-full max-w-[380px]">
           <ProfileTiltCard />
         </div>
       </motion.div>

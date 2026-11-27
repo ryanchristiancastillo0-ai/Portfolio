@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LuX, LuFileText, LuFileDown } from "react-icons/lu";
+import { LuX, LuFileDown } from "react-icons/lu";
 
-// Drop your resume file here (project root > public folder) and these
-// actions will pick it up automatically.
-const RESUME_PDF_PATH = "/resume.pdf";
-const RESUME_DOCX_PATH = "/resume.docx";
+// Served from public/resume.
+const RESUME_PDF_PATH = "/resume/Ryan_Christian_Castillo_Resume.pdf";
 const FILE_NAMES = {
-  [RESUME_PDF_PATH]: "resume.pdf",
-  [RESUME_DOCX_PATH]: "resume.docx",
+  [RESUME_PDF_PATH]: "Ryan_Christian_Castillo_Resume.pdf",
 };
 
 async function fileExists(href) {
@@ -82,21 +79,25 @@ export default function ResumeModal({ open, onClose }) {
               </button>
             </div>
 
-            {/* Resume preview — placeholder until the owner drops in a file */}
-            <div className="flex aspect-[8.5/11] max-h-[52vh] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] px-6 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                <LuFileText size={22} aria-hidden="true" />
-              </span>
-              <p className="m-0 text-sm font-medium text-[var(--text-muted)]">
-                Resume preview coming soon.
-              </p>
-              <p className="m-0 max-w-sm text-xs leading-relaxed text-[var(--text-faint)]">
-                Place <span className="font-mono">resume.pdf</span> (or{" "}
-                <span className="font-mono">resume.docx</span>) inside the{" "}
-                <span className="font-mono">public</span> folder and it will be
-                shown and exported from here.
-              </p>
-            </div>
+            {/* Resume preview */}
+            <object
+              data={`${RESUME_PDF_PATH}#view=FitH`}
+              type="application/pdf"
+              aria-label="Resume preview"
+              className="h-[52vh] w-full rounded-xl border border-[var(--border)] bg-white"
+            >
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-gray-800">
+                <p>Your browser cannot display the PDF preview here.</p>
+                <a
+                  href={RESUME_PDF_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline"
+                >
+                  Open resume PDF
+                </a>
+              </div>
+            </object>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               {exportMsg ? (
@@ -108,7 +109,7 @@ export default function ResumeModal({ open, onClose }) {
                 </p>
               ) : (
                 <span className="hidden text-xs text-[var(--text-faint)] sm:inline">
-                  Ready when your file is added.
+                  Ryan Christian Castillo · Resume
                 </span>
               )}
 
@@ -119,15 +120,15 @@ export default function ResumeModal({ open, onClose }) {
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   <LuFileDown size={15} aria-hidden="true" />
-                  Export as PDF
+                  Open PDF
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleExport(RESUME_DOCX_PATH, true)}
+                  onClick={() => handleExport(RESUME_PDF_PATH, true)}
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--bg-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   <LuFileDown size={15} aria-hidden="true" />
-                  Export as DOCX
+                  Download PDF
                 </button>
               </div>
             </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-import { Reveal, ProjectCard } from "./index";
+import { Reveal, ProjectCard, ProjectModal } from "./index";
 import { PROJECTS } from "../constant/projects";
 
 const SPEED = 40; // auto-scroll speed, pixels per second
@@ -11,14 +11,15 @@ export default function ProjectsSection() {
   const scrollerRef = useRef(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [selected, setSelected] = useState(null);
   const isPausedRef = useRef(false);
   const resumeAtRef = useRef(0);
 
   // Keep the animation loop in sync with hover / focus / touch state without
   // restarting it on every change.
   useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
+    isPausedRef.current = isPaused || selected !== null;
+  }, [isPaused, selected]);
 
   // Only animate while the strip is on screen.
   useEffect(() => {
@@ -100,8 +101,8 @@ export default function ProjectsSection() {
           Selected work
         </h2>
         <p className="max-w-md text-sm text-[var(--text-muted)]">
-          Auto-scrolls — hover to pause. Shift + wheel, drag the bar, or use the
-          arrows.
+          Click a project for screenshots and details. Hover to pause the
+          strip, or use the arrows.
         </p>
       </Reveal>
 
@@ -126,16 +127,20 @@ export default function ProjectsSection() {
         className="theme-scrollbar -mx-6 flex gap-5 overflow-x-auto overscroll-x-contain px-6 pb-4 pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:-mx-10 md:px-10"
       >
         {PROJECTS.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard key={project.title} project={project} onOpen={setSelected} />
         ))}
 
-        {/* Duplicate half powers the seamless loop; hide it from assistive tech
-            and the tab order because the originals are already reachable. */}
-        <div className="contents" inert>
-          {PROJECTS.map((project) => (
-            <ProjectCard key={`duplicate-${project.title}`} project={project} />
-          ))}
-        </div>
+        {/* Duplicate half powers the seamless loop. It stays clickable (it is
+            often what's on screen) but is hidden from assistive tech and the
+            tab order because the originals are already reachable. */}
+        {PROJECTS.map((project) => (
+          <ProjectCard
+            key={`duplicate-${project.title}`}
+            project={project}
+            onOpen={setSelected}
+            duplicate
+          />
+        ))}
       </div>
 
       {/* Oblong prev/next control */}
@@ -162,6 +167,7 @@ export default function ProjectsSection() {
           <LuChevronRight size={18} aria-hidden="true" />
         </button>
       </div>
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

@@ -1,33 +1,31 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  LuArrowUpRight,
+  LuArrowRight,
   LuChevronLeft,
   LuChevronRight,
-  LuGithub,
   LuImageOff,
 } from "react-icons/lu";
 
-import { SKILL_ICONS } from "../constant/skill-Icon";
+import TechBadges from "./TechBadges";
+import { getProjectImages } from "../constant/projectUtils";
 
 const AUTOPLAY_MS = 4000;
 
-export default function ProjectCard({ project, className = "" }) {
+// `duplicate` marks the visual copy used for the seamless loop: it stays
+// clickable for mouse users but is hidden from the tab order and screen readers.
+export default function ProjectCard({ project, onOpen, duplicate = false, className = "" }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   // Sources that failed to load (404, typo'd path, etc.) — hidden from the slider.
   const [failed, setFailed] = useState(() => new Set());
   const isLarge = project.span === "large";
-  // The button is always visible; it stays inactive until a GitHub URL is set.
-  const hasSource =
-    typeof project.source === "string" && project.source.trim() !== "";
+  const tabIndex = duplicate ? -1 : undefined;
 
   // `img` is an array — 1 image renders static, 2+ becomes a slider.
   // Empty strings and broken images are dropped; if none remain we render a
   // placeholder instead of the browser's broken-image + alt text.
-  const images = (Array.isArray(project.img) ? project.img : [project.img])
-    .filter((src) => typeof src === "string" && src.trim() !== "")
-    .filter((src) => !failed.has(src));
+  const images = getProjectImages(project).filter((src) => !failed.has(src));
   const hasImages = images.length > 0;
   const isSlider = images.length > 1;
 
@@ -40,15 +38,6 @@ export default function ProjectCard({ project, className = "" }) {
   }, [index, images.length]);
 
   const slideTo = (i) => setIndex(((i % images.length) + images.length) % images.length);
-
-  // The whole card is a link to the live project, so the source button has to
-  // stop the click from bubbling and open GitHub in a new tab instead.
-  const openSource = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (!hasSource) return;
-    window.open(project.source, "_blank", "noopener,noreferrer");
-  };
 
   // Infinite auto-advance to the left; pauses on hover/focus and for reduced
   // motion users.
@@ -63,18 +52,15 @@ export default function ProjectCard({ project, className = "" }) {
   }, [isSlider, paused, images.length]);
 
   return (
-    <motion.a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View ${project.title} (opens in a new tab)`}
+    <motion.article
+      aria-hidden={duplicate || undefined}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      className={`group relative block shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] transition-colors hover:border-[var(--border-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+      className={`group relative block shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] transition-colors hover:border-[var(--border-strong)] has-[.card-open:focus-visible]:outline has-[.card-open:focus-visible]:outline-2 has-[.card-open:focus-visible]:outline-[var(--accent)] ${
         isLarge ? "w-[380px] md:w-[440px]" : "w-[300px] md:w-[340px]"
       } ${className}`}
     >
@@ -124,6 +110,7 @@ export default function ProjectCard({ project, className = "" }) {
 
             <button
               type="button"
+              tabIndex={tabIndex}
               aria-label="Previous image"
               onClick={(e) => {
                 e.preventDefault();
@@ -137,6 +124,7 @@ export default function ProjectCard({ project, className = "" }) {
 
             <button
               type="button"
+              tabIndex={tabIndex}
               aria-label="Next image"
               onClick={(e) => {
                 e.preventDefault();
@@ -153,6 +141,7 @@ export default function ProjectCard({ project, className = "" }) {
                 <button
                   key={i}
                   type="button"
+                  tabIndex={tabIndex}
                   aria-label={`Go to image ${i + 1}`}
                   aria-current={i === index}
                   onClick={(e) => {
@@ -173,73 +162,40 @@ export default function ProjectCard({ project, className = "" }) {
       </div>
 
       <div className="flex flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="mb-1 text-xs font-medium text-[var(--text-faint)]">
-              {project.tag}
-            </p>
-            <h3 className="m-0 text-lg font-semibold text-[var(--text)]">
+        <div>
+          <p className="mb-1 text-xs font-medium text-[var(--text-faint)]">
+            {project.tag}
+          </p>
+          <h3 className="m-0 text-lg font-semibold text-[var(--text)]">
+            {/* The ::after overlay stretches this button across the whole card,
+                so a click anywhere opens the details popup. Slider controls sit
+                above it (z-20) and keep working on their own. */}
+            <button
+              type="button"
+              tabIndex={tabIndex}
+              onClick={() => onOpen?.(project)}
+              aria-haspopup="dialog"
+              className="card-open m-0 cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-inherit outline-none after:absolute after:inset-0 after:z-10 after:content-['']"
+            >
               {project.title}
-            </h3>
-          </div>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
-            <LuArrowUpRight size={16} aria-hidden="true" />
-          </div>
+              <span className="sr-only"> — view project details</span>
+            </button>
+          </h3>
         </div>
 
-        {/* Tech stack used to build this project */}
-        <div className="flex flex-wrap gap-2">
-          {project.tech.map((label) => {
-            const iconData = SKILL_ICONS[label];
-            return (
-              <span
-                key={label}
-                className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]"
-              >
-                {iconData && (
-                  <iconData.Icon
-                    size={12}
-                    style={{ color: iconData.color }}
-                    aria-hidden="true"
-                  />
-                )}
-                {label}
-              </span>
-            );
-          })}
-        </div>
+        <TechBadges tech={project.tech} />
 
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-          <span className="flex items-center gap-1 text-sm font-medium text-[var(--accent)]">
-            View project
-            <LuArrowUpRight size={14} aria-hidden="true" />
-          </span>
-
-          <button
-            type="button"
-            onClick={openSource}
-            aria-disabled={!hasSource}
-            aria-label={
-              hasSource
-                ? `View source code for ${project.title} on GitHub (opens in a new tab)`
-                : `Source code for ${project.title} — add the GitHub URL in projects.js`
-            }
-            title={
-              hasSource
-                ? "View source code on GitHub"
-                : "Add the GitHub repo URL in projects.js to enable this"
-            }
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
-              hasSource
-                ? "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                : "cursor-not-allowed border-[var(--border)] text-[var(--text-faint)] opacity-60"
-            }`}
-          >
-            <LuGithub size={14} aria-hidden="true" />
-            View source code
-          </button>
-        </div>
+        <span
+          className="mt-1 flex items-center gap-1 text-sm font-medium text-[var(--accent)]"
+          aria-hidden="true"
+        >
+          View details
+          <LuArrowRight
+            size={14}
+            className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </span>
       </div>
-    </motion.a>
+    </motion.article>
   );
 }
