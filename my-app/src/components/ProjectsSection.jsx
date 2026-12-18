@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 import { Reveal, ProjectCard, ProjectModal } from "./index";
+import FeaturedProject from "./FeaturedProject";
 import { PROJECTS } from "../constant/projects";
+
+// VITALIS leads; the freelance projects follow in the original scrolling strip.
+const [FEATURED, ...MORE] = PROJECTS;
 
 const SPEED = 40; // auto-scroll speed, pixels per second
 const INTERACTION_PAUSE_MS = 1200; // let the user finish a manual scroll
@@ -101,8 +105,20 @@ export default function ProjectsSection() {
           Selected work
         </h2>
         <p className="max-w-md text-sm text-[var(--text-muted)]">
-          Click a project for screenshots and details. Hover to pause the
-          strip, or use the arrows.
+          VITALIS is my primary academic capstone. The others are freelance
+          projects. Open any of them for screenshots, details and a full case
+          study.
+        </p>
+      </Reveal>
+
+      <FeaturedProject project={FEATURED} onOpen={setSelected} />
+
+      <Reveal className="mb-5 mt-14 flex items-baseline justify-between gap-4">
+        <h3 className="m-0 text-xl font-semibold tracking-tight text-[var(--text)]">
+          Freelance projects
+        </h3>
+        <p className="m-0 hidden text-xs text-[var(--text-faint)] sm:block">
+          Hover to pause the strip, or use the arrows.
         </p>
       </Reveal>
 
@@ -126,14 +142,14 @@ export default function ProjectsSection() {
         }}
         className="theme-scrollbar -mx-6 flex gap-5 overflow-x-auto overscroll-x-contain px-6 pb-4 pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] md:-mx-10 md:px-10"
       >
-        {PROJECTS.map((project) => (
+        {MORE.map((project) => (
           <ProjectCard key={project.title} project={project} onOpen={setSelected} />
         ))}
 
         {/* Duplicate half powers the seamless loop. It stays clickable (it is
             often what's on screen) but is hidden from assistive tech and the
             tab order because the originals are already reachable. */}
-        {PROJECTS.map((project) => (
+        {MORE.map((project) => (
           <ProjectCard
             key={`duplicate-${project.title}`}
             project={project}

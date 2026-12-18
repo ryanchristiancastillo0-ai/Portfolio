@@ -1,5 +1,7 @@
-
-import { motion, AnimatePresence, } from "framer-motion";
+import { useRef } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import useDialogA11y from "./useDialogA11y";
 import {
 
   LuX,
@@ -11,10 +13,11 @@ import {
 import {CONTACT_INFO} from '../constant/contact-info'
 
 
-export default function HireMeModal({ open, onClose }) {
+function HireMeDialog({ onClose }) {
+  const dialogRef = useRef(null);
+  useDialogA11y(dialogRef, onClose);
+
   return (
-    <AnimatePresence>
-      {open && (
         <>
           <motion.div
             initial={{ opacity: 0 }}
@@ -30,10 +33,14 @@ export default function HireMeModal({ open, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hire-dialog-title"
             className="fixed left-1/2 top-1/2 z-[70] w-[90%] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 shadow-2xl"
           >
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="m-0 text-lg font-semibold text-[var(--text)]">
+              <h3 id="hire-dialog-title" className="m-0 text-lg font-semibold text-[var(--text)]">
                 Let&apos;s talk
               </h3>
               <button
@@ -42,7 +49,7 @@ export default function HireMeModal({ open, onClose }) {
                 aria-label="Close"
                 className="rounded-full p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
-                <LuX size={18} />
+                <LuX size={18} aria-hidden="true" />
               </button>
             </div>
 
@@ -115,7 +122,14 @@ export default function HireMeModal({ open, onClose }) {
             </div>
           </motion.div>
         </>
-      )}
-    </AnimatePresence>
+  );
+}
+
+export default function HireMeModal({ open, onClose }) {
+  return createPortal(
+    <AnimatePresence>
+      {open && <HireMeDialog key="hire" onClose={onClose} />}
+    </AnimatePresence>,
+    document.body
   );
 }

@@ -1,1 +1,1 @@
-export const BRAND = "Ryan castillo";
+export const BRAND = "Ryan Castillo";

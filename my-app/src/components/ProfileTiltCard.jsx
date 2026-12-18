@@ -171,7 +171,7 @@ export default function ProfileTiltCard() {
               className="h-full w-full object-cover object-[50%_22%]"
               style={{ x: imgX, y: imgY, scale: imgScale }}
               alt={`Portrait of ${BRAND}, a full-stack engineer, in a clean studio setting.`}
-              src="/img/profile.png"
+              src="/img/profile/profile.png"
             />
           </motion.div>
 

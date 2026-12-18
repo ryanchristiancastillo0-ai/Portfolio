@@ -9,7 +9,13 @@ import {
   SiPrisma,
   SiLaravel,
   SiExpress,
-  SiMysql
+  SiMysql,
+  SiJest,
+  SiVercel,
+  SiRender,
+  SiPython,
+  SiFastapi,
+  SiFirebase,
 } from "react-icons/si";
 import { FaCss3Alt } from "react-icons/fa6";
 
@@ -26,4 +32,10 @@ export const SKILL_ICONS = {
   Prisma: { Icon: SiPrisma, color: "#5a67d8" },
   Laravel: { Icon: SiLaravel, color: "#ff2d20" },
 MYSQL: { Icon: SiMysql, color: "#4479A1" },
+  Jest: { Icon: SiJest, color: "#c21325" },
+  Vercel: { Icon: SiVercel, color: "var(--text)" },
+  Render: { Icon: SiRender, color: "var(--text)" },
+  Python: { Icon: SiPython, color: "#3776ab" },
+  FastAPI: { Icon: SiFastapi, color: "#009688" },
+  Firebase: { Icon: SiFirebase, color: "#ffca28" },
 };

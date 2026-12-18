@@ -1,0 +1,246 @@
+- generic [ref=f4e5]:
+  - navigation [ref=f4e6]:
+    - generic [ref=f4e7]:
+      - link "Ryan castillo" [ref=f4e8] [cursor=pointer]:
+        - /url: "#home"
+      - generic [ref=f4e9]:
+        - button "Switch to dark mode" [ref=f4e10]
+        - button "Open menu" [ref=f4e13]
+  - main [ref=f4e15]:
+    - generic [ref=f4e16]:
+      - generic [ref=f4e17]:
+        - generic [ref=f4e18]: Available for work
+        - paragraph [ref=f4e21]: Hi, I'm
+        - heading "Backend Web Developer building clean, reliable products." [level=1] [ref=f4e24]:
+          - generic [ref=f4e25]: Backend
+          - text: Web Developerbuilding clean, reliable products.
+        - paragraph [ref=f4e27]: I build responsive web applications while continuously learning modern web development, from designing user interfaces to building backend functionality.
+        - generic [ref=f4e28]:
+          - button "Hire me" [ref=f4e29]
+          - button "View resume" [ref=f4e32]
+      - img "Portrait of Ryan castillo, a full-stack engineer, in a clean studio setting." [ref=f4e39]
+    - generic [ref=f4e40]:
+      - generic [ref=f4e41]:
+        - heading "Skills" [level=2] [ref=f4e42]
+        - paragraph [ref=f4e43]: Hover or tap a language to see the tools I pair with it.
+      - generic [ref=f4e44]:
+        - generic [ref=f4e45]:
+          - button "HTML 9/10" [pressed] [ref=f4e46]:
+            - generic [ref=f4e47]: HTML
+            - generic [ref=f4e51]: 9/10
+          - button "CSS 8/10" [ref=f4e54]:
+            - generic [ref=f4e55]: CSS
+            - generic [ref=f4e59]: 8/10
+          - button "JavaScript 8/10" [ref=f4e62]:
+            - generic [ref=f4e63]: JavaScript
+            - generic [ref=f4e67]: 8/10
+          - button "PHP 6/10" [ref=f4e70]:
+            - generic [ref=f4e71]: PHP
+            - generic [ref=f4e75]: 6/10
+          - button "MYSQL 6/10" [ref=f4e78]:
+            - generic [ref=f4e79]: MYSQL
+            - generic [ref=f4e83]: 6/10
+        - generic [ref=f4e88]:
+          - generic [ref=f4e89]: HTML
+          - generic [ref=f4e93]: 9/10
+    - generic [ref=f4e96]:
+      - generic [ref=f4e97]:
+        - heading "Selected work" [level=2] [ref=f4e98]
+        - paragraph [ref=f4e99]: Click a project for screenshots and details. Hover to pause the strip, or use the arrows.
+      - region "Selected projects" [ref=f4e100]:
+        - article [ref=f4e101] [cursor=pointer]:
+          - generic [ref=f4e102]:
+            - img "Screenshot of the Taskora task management dashboard" [ref=f4e104]
+            - generic [ref=f4e106]: 1 / 2
+            - button "Previous image" [ref=f4e107]
+            - button "Next image" [ref=f4e110]
+            - generic [ref=f4e113]:
+              - button "Go to image 1" [ref=f4e114]
+              - button "Go to image 2" [ref=f4e115]
+          - generic [ref=f4e116]:
+            - generic [ref=f4e117]:
+              - paragraph [ref=f4e118]: Personal Task Management
+              - heading [level=3] [ref=f4e119]:
+                - button "Taskora — view project details" [ref=f4e120]:
+                  - text: Taskora
+                  - generic [ref=f4e121]: — view project details
+            - list [ref=f4e122]:
+              - listitem [ref=f4e123]: React
+              - listitem [ref=f4e126]: Node.js
+              - listitem [ref=f4e129]: Express
+              - listitem [ref=f4e132]: Prisma
+              - listitem [ref=f4e135]: MYSQL
+            - generic [aria-hidden] [ref=f4e138]: View details
+        - article [ref=f4e141] [cursor=pointer]:
+          - generic [ref=f4e142]:
+            - img "Screenshot of the VITALIS AI-powered fitness and health management dashboard" [ref=f4e144]
+            - generic [ref=f4e149]: 1 / 5
+            - button "Previous image" [ref=f4e150]
+            - button "Next image" [ref=f4e153]
+            - generic [ref=f4e156]:
+              - button "Go to image 1" [ref=f4e157]
+              - button "Go to image 2" [ref=f4e158]
+              - button "Go to image 3" [ref=f4e159]
+              - button "Go to image 4" [ref=f4e160]
+              - button "Go to image 5" [ref=f4e161]
+          - generic [ref=f4e162]:
+            - generic [ref=f4e163]:
+              - paragraph [ref=f4e164]: AI-Powered Fitness & Health
+              - heading [level=3] [ref=f4e165]:
+                - 'button "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management — view project details" [ref=f4e166]':
+                  - text: "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management"
+                  - generic [ref=f4e167]: — view project details
+            - list [ref=f4e168]:
+              - listitem [ref=f4e169]: React
+              - listitem [ref=f4e172]: Node.js
+              - listitem [ref=f4e175]: Express
+              - listitem [ref=f4e178]: MYSQL
+            - generic [aria-hidden] [ref=f4e181]: View details
+        - article [ref=f4e184] [cursor=pointer]:
+          - generic [ref=f4e185]:
+            - img "Screenshot of the Stocklivo inventory management dashboard" [ref=f4e187]
+            - generic [ref=f4e189]: 1 / 2
+            - button "Previous image" [ref=f4e190]
+            - button "Next image" [ref=f4e193]
+            - generic [ref=f4e196]:
+              - button "Go to image 1" [ref=f4e197]
+              - button "Go to image 2" [ref=f4e198]
+          - generic [ref=f4e199]:
+            - generic [ref=f4e200]:
+              - paragraph [ref=f4e201]: Inventory Management System
+              - heading [level=3] [ref=f4e202]:
+                - button "Stocklivo — view project details" [ref=f4e203]:
+                  - text: Stocklivo
+                  - generic [ref=f4e204]: — view project details
+            - list [ref=f4e205]:
+              - listitem [ref=f4e206]: HTML
+              - listitem [ref=f4e209]: CSS
+              - listitem [ref=f4e212]: JavaScript
+              - listitem [ref=f4e215]: PHP
+              - listitem [ref=f4e218]: Bootstrap
+            - generic [aria-hidden] [ref=f4e221]: View details
+        - article [aria-hidden] [ref=f4e224] [cursor=pointer]:
+          - generic [ref=f4e225]:
+            - generic [ref=f4e229]: 1 / 2
+            - button [ref=f4e230]
+            - button [ref=f4e233]
+            - generic [ref=f4e236]:
+              - button [ref=f4e237]
+              - button [ref=f4e238]
+          - generic [ref=f4e239]:
+            - generic [ref=f4e240]:
+              - paragraph [ref=f4e241]: Personal Task Management
+              - heading [level=3] [ref=f4e242]:
+                - button [ref=f4e243]:
+                  - text: Taskora
+                  - generic [ref=f4e244]: — view project details
+            - list [ref=f4e245]:
+              - listitem [ref=f4e246]: React
+              - listitem [ref=f4e249]: Node.js
+              - listitem [ref=f4e252]: Express
+              - listitem [ref=f4e255]: Prisma
+              - listitem [ref=f4e258]: MYSQL
+            - generic [aria-hidden] [ref=f4e261]: View details
+        - article [aria-hidden] [ref=f4e264] [cursor=pointer]:
+          - generic [ref=f4e265]:
+            - generic [ref=f4e272]: 1 / 5
+            - button [ref=f4e273]
+            - button [ref=f4e276]
+            - generic [ref=f4e279]:
+              - button [ref=f4e280]
+              - button [ref=f4e281]
+              - button [ref=f4e282]
+              - button [ref=f4e283]
+              - button [ref=f4e284]
+          - generic [ref=f4e285]:
+            - generic [ref=f4e286]:
+              - paragraph [ref=f4e287]: AI-Powered Fitness & Health
+              - heading [level=3] [ref=f4e288]:
+                - button [ref=f4e289]:
+                  - text: "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management"
+                  - generic [ref=f4e290]: — view project details
+            - list [ref=f4e291]:
+              - listitem [ref=f4e292]: React
+              - listitem [ref=f4e295]: Node.js
+              - listitem [ref=f4e298]: Express
+              - listitem [ref=f4e301]: MYSQL
+            - generic [aria-hidden] [ref=f4e304]: View details
+        - article [aria-hidden] [ref=f4e307] [cursor=pointer]:
+          - generic [ref=f4e308]:
+            - generic [ref=f4e312]: 1 / 2
+            - button [ref=f4e313]
+            - button [ref=f4e316]
+            - generic [ref=f4e319]:
+              - button [ref=f4e320]
+              - button [ref=f4e321]
+          - generic [ref=f4e322]:
+            - generic [ref=f4e323]:
+              - paragraph [ref=f4e324]: Inventory Management System
+              - heading [level=3] [ref=f4e325]:
+                - button [ref=f4e326]:
+                  - text: Stocklivo
+                  - generic [ref=f4e327]: — view project details
+            - list [ref=f4e328]:
+              - listitem [ref=f4e329]: HTML
+              - listitem [ref=f4e332]: CSS
+              - listitem [ref=f4e335]: JavaScript
+              - listitem [ref=f4e338]: PHP
+              - listitem [ref=f4e341]: Bootstrap
+            - generic [aria-hidden] [ref=f4e344]: View details
+      - generic [ref=f4e347]:
+        - button "Previous project" [ref=f4e348]
+        - button "Next project" [ref=f4e352]
+    - generic [ref=f4e355]:
+      - heading "Education" [level=3] [ref=f4e357]
+      - button "[2023] – [2027] BS in Information Technology Sta. Teresa College" [ref=f4e361] [cursor=pointer]:
+        - generic [ref=f4e362]:
+          - generic [ref=f4e363]: "[2023] – [2027]"
+          - heading "BS in Information Technology" [level=4] [ref=f4e364]
+        - generic [ref=f4e365]: Sta. Teresa College
+    - generic [ref=f4e370]:
+      - generic [ref=f4e372]:
+        - heading "Let's Talk" [level=2] [ref=f4e373]
+        - paragraph [ref=f4e374]: Have a project in mind or want to work together? I'd love to hear from you.
+      - generic [ref=f4e375]:
+        - generic [ref=f4e377]:
+          - generic [ref=f4e378]:
+            - generic [ref=f4e379]:
+              - generic [ref=f4e380]: Name
+              - textbox "Name" [ref=f4e381]:
+                - /placeholder: Your name
+            - generic [ref=f4e382]:
+              - generic [ref=f4e383]: Email
+              - textbox "Email" [ref=f4e384]:
+                - /placeholder: you@example.com
+          - generic [ref=f4e385]:
+            - generic [ref=f4e386]: Message
+            - textbox "Message" [ref=f4e387]:
+              - /placeholder: Tell me about your project…
+          - button "Send message" [ref=f4e389]
+        - generic [ref=f4e394]:
+          - generic [ref=f4e400]:
+            - paragraph [ref=f4e401]: Email
+            - link "ryanchristiancastillo0@gmail.com" [ref=f4e402] [cursor=pointer]:
+              - /url: mailto:ryanchristiancastillo0@gmail.com
+          - generic [ref=f4e407]:
+            - paragraph [ref=f4e408]: Phone
+            - link "09059335613" [ref=f4e409] [cursor=pointer]:
+              - /url: tel:09059335613
+          - generic [ref=f4e411]:
+            - paragraph [ref=f4e412]: Find me online
+            - generic [ref=f4e413]:
+              - link "Github" [ref=f4e414] [cursor=pointer]:
+                - /url: https://github.com/ryanchristiancastillo0-ai
+              - link "LinkedIn" [ref=f4e417] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/
+  - contentinfo [ref=f4e420]:
+    - generic [ref=f4e421]:
+      - generic [ref=f4e422]: Ryan castillo
+      - generic [ref=f4e423]: © 2026 Ryan castillo. All rights reserved.
+      - list [ref=f4e424]:
+        - listitem [ref=f4e425]:
+          - link "Github" [ref=f4e426] [cursor=pointer]:
+            - /url: https://github.com/ryanchristiancastillo0-ai
+        - listitem [ref=f4e429]:
+          - link "LinkedIn" [ref=f4e430] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/

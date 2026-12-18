@@ -1,0 +1,273 @@
+- generic [ref=e5]:
+  - navigation [ref=e6]:
+    - generic [ref=e7]:
+      - link "Ryan castillo" [ref=e8] [cursor=pointer]:
+        - /url: "#home"
+      - list [ref=e9]:
+        - listitem [ref=e10]:
+          - link "Home" [ref=e11] [cursor=pointer]:
+            - /url: "#home"
+        - listitem [ref=e12]:
+          - link "Work" [ref=e13] [cursor=pointer]:
+            - /url: "#work"
+        - listitem [ref=e14]:
+          - link "Skills" [ref=e15] [cursor=pointer]:
+            - /url: "#skills"
+        - listitem [ref=e16]:
+          - link "Education" [ref=e17] [cursor=pointer]:
+            - /url: "#education"
+        - listitem [ref=e18]:
+          - link "Contact" [ref=e19] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=e20]:
+        - button "Switch to dark mode" [ref=e21]
+        - link "Let's talk" [ref=e24] [cursor=pointer]:
+          - /url: "#contact"
+  - main [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: Available for work
+        - paragraph [ref=e31]:
+          - text: Hi, I'm
+          - generic [ref=e32]: Ryan Christian Castilo
+        - heading "Frontend Web Developer building clean, reliable products." [level=1] [ref=e441]:
+          - generic [ref=e35]: Frontend
+          - text: Web Developerbuilding clean, reliable products.
+        - paragraph [ref=e37]: I build responsive web applications while continuously learning modern web development, from designing user interfaces to building backend functionality.
+        - generic [ref=e38]:
+          - button "Hire me" [ref=e39]
+          - button "View resume" [active] [ref=e42]
+      - img "Portrait of Ryan castillo, a full-stack engineer, in a clean studio setting." [ref=e49]
+      - dialog "Resume" [ref=e455]:
+        - generic [ref=e456]:
+          - heading "Resume" [level=3] [ref=e457]
+          - button "Close" [ref=e458]
+        - generic "Resume preview" [ref=e462]
+        - generic [ref=e463]:
+          - generic [ref=e464]: Ryan Christian Castillo · Resume
+          - generic [ref=e465]:
+            - button "Open PDF" [ref=e466]
+            - button "Download PDF" [ref=e471]
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - heading "Skills" [level=2] [ref=e52]
+        - paragraph [ref=e53]: Hover or tap a language to see the tools I pair with it.
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - button "HTML 9/10" [pressed] [ref=e56]:
+            - generic [ref=e57]: HTML
+            - generic [ref=e61]: 9/10
+          - button "CSS 8/10" [ref=e64]:
+            - generic [ref=e65]: CSS
+            - generic [ref=e69]: 8/10
+          - button "JavaScript 8/10" [ref=e72]:
+            - generic [ref=e73]: JavaScript
+            - generic [ref=e77]: 8/10
+          - button "PHP 6/10" [ref=e80]:
+            - generic [ref=e81]: PHP
+            - generic [ref=e85]: 6/10
+          - button "MYSQL 6/10" [ref=e88]:
+            - generic [ref=e89]: MYSQL
+            - generic [ref=e93]: 6/10
+        - generic [ref=e98]:
+          - generic [ref=e99]: HTML
+          - generic [ref=e103]: 9/10
+    - generic [ref=e106]:
+      - generic [ref=e107]:
+        - heading "Selected work" [level=2] [ref=e108]
+        - paragraph [ref=e109]: Click a project for screenshots and details. Hover to pause the strip, or use the arrows.
+      - region "Selected projects" [ref=e110]:
+        - article [ref=e111] [cursor=pointer]:
+          - generic [ref=e112]:
+            - img "Screenshot of the Taskora task management dashboard" [ref=e114]
+            - generic [ref=e116]: 1 / 2
+            - button "Previous image" [ref=e117]
+            - button "Next image" [ref=e120]
+            - generic [ref=e123]:
+              - button "Go to image 1" [ref=e124]
+              - button "Go to image 2" [ref=e125]
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - paragraph [ref=e128]: Personal Task Management
+              - heading [level=3] [ref=e129]:
+                - button "Taskora — view project details" [ref=e130]:
+                  - text: Taskora
+                  - generic [ref=e131]: — view project details
+            - list [ref=e132]:
+              - listitem [ref=e133]: React
+              - listitem [ref=e136]: Node.js
+              - listitem [ref=e139]: Express
+              - listitem [ref=e142]: Prisma
+              - listitem [ref=e145]: MYSQL
+            - generic [aria-hidden] [ref=e148]: View details
+        - article [ref=e151] [cursor=pointer]:
+          - generic [ref=e152]:
+            - img "Screenshot of the VITALIS AI-powered fitness and health management dashboard" [ref=e476]
+            - generic [ref=e158]: 4 / 4
+            - button "Previous image" [ref=e159]
+            - button "Next image" [ref=e162]
+            - generic [ref=e165]:
+              - button "Go to image 1" [ref=e166]
+              - button "Go to image 2" [ref=e167]
+              - button "Go to image 3" [ref=e168]
+              - button "Go to image 4" [ref=e169]
+          - generic [ref=e170]:
+            - generic [ref=e171]:
+              - paragraph [ref=e172]: AI-Powered Fitness & Health
+              - heading [level=3] [ref=e173]:
+                - 'button "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management — view project details" [ref=e174]':
+                  - text: "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management"
+                  - generic [ref=e175]: — view project details
+            - list [ref=e176]:
+              - listitem [ref=e177]: React
+              - listitem [ref=e180]: Node.js
+              - listitem [ref=e183]: Express
+              - listitem [ref=e186]: MYSQL
+            - generic [aria-hidden] [ref=e189]: View details
+        - article [ref=e192] [cursor=pointer]:
+          - generic [ref=e193]:
+            - img "Screenshot of the Stocklivo inventory management dashboard" [ref=e195]
+            - generic [ref=e197]: 1 / 2
+            - button "Previous image" [ref=e198]
+            - button "Next image" [ref=e201]
+            - generic [ref=e204]:
+              - button "Go to image 1" [ref=e205]
+              - button "Go to image 2" [ref=e206]
+          - generic [ref=e207]:
+            - generic [ref=e208]:
+              - paragraph [ref=e209]: Inventory Management System
+              - heading [level=3] [ref=e210]:
+                - button "Stocklivo — view project details" [ref=e211]:
+                  - text: Stocklivo
+                  - generic [ref=e212]: — view project details
+            - list [ref=e213]:
+              - listitem [ref=e214]: HTML
+              - listitem [ref=e217]: CSS
+              - listitem [ref=e220]: JavaScript
+              - listitem [ref=e223]: PHP
+              - listitem [ref=e226]: Bootstrap
+            - generic [aria-hidden] [ref=e229]: View details
+        - article [aria-hidden] [ref=e232] [cursor=pointer]:
+          - generic [ref=e233]:
+            - generic [ref=e237]: 1 / 2
+            - button [ref=e238]
+            - button [ref=e241]
+            - generic [ref=e244]:
+              - button [ref=e245]
+              - button [ref=e246]
+          - generic [ref=e247]:
+            - generic [ref=e248]:
+              - paragraph [ref=e249]: Personal Task Management
+              - heading [level=3] [ref=e250]:
+                - button [ref=e251]:
+                  - text: Taskora
+                  - generic [ref=e252]: — view project details
+            - list [ref=e253]:
+              - listitem [ref=e254]: React
+              - listitem [ref=e257]: Node.js
+              - listitem [ref=e260]: Express
+              - listitem [ref=e263]: Prisma
+              - listitem [ref=e266]: MYSQL
+            - generic [aria-hidden] [ref=e269]: View details
+        - article [aria-hidden] [ref=e272] [cursor=pointer]:
+          - generic [ref=e273]:
+            - generic [ref=e280]: 4 / 4
+            - button [ref=e281]
+            - button [ref=e284]
+            - generic [ref=e287]:
+              - button [ref=e288]
+              - button [ref=e289]
+              - button [ref=e290]
+              - button [ref=e291]
+          - generic [ref=e293]:
+            - generic [ref=e294]:
+              - paragraph [ref=e295]: AI-Powered Fitness & Health
+              - heading [level=3] [ref=e296]:
+                - button [ref=e297]:
+                  - text: "VITALIS: An AI-Powered Fitness Optimization System for Personalized Performance and Preventive Health Management"
+                  - generic [ref=e298]: — view project details
+            - list [ref=e299]:
+              - listitem [ref=e300]: React
+              - listitem [ref=e303]: Node.js
+              - listitem [ref=e306]: Express
+              - listitem [ref=e309]: MYSQL
+            - generic [aria-hidden] [ref=e312]: View details
+        - article [aria-hidden] [ref=e315] [cursor=pointer]:
+          - generic [ref=e316]:
+            - generic [ref=e320]: 1 / 2
+            - button [ref=e321]
+            - button [ref=e324]
+            - generic [ref=e327]:
+              - button [ref=e328]
+              - button [ref=e329]
+          - generic [ref=e330]:
+            - generic [ref=e331]:
+              - paragraph [ref=e332]: Inventory Management System
+              - heading [level=3] [ref=e333]:
+                - button [ref=e334]:
+                  - text: Stocklivo
+                  - generic [ref=e335]: — view project details
+            - list [ref=e336]:
+              - listitem [ref=e337]: HTML
+              - listitem [ref=e340]: CSS
+              - listitem [ref=e343]: JavaScript
+              - listitem [ref=e346]: PHP
+              - listitem [ref=e349]: Bootstrap
+            - generic [aria-hidden] [ref=e352]: View details
+      - generic [ref=e355]:
+        - button "Previous project" [ref=e356]
+        - button "Next project" [ref=e360]
+    - generic [ref=e363]:
+      - heading "Education" [level=3] [ref=e365]
+      - button "[2023] – [2027] BS in Information Technology Sta. Teresa College" [ref=e369] [cursor=pointer]:
+        - generic [ref=e370]:
+          - generic [ref=e371]: "[2023] – [2027]"
+          - heading "BS in Information Technology" [level=4] [ref=e372]
+        - generic [ref=e373]: Sta. Teresa College
+    - generic [ref=e378]:
+      - generic [ref=e380]:
+        - heading "Let's Talk" [level=2] [ref=e381]
+        - paragraph [ref=e382]: Have a project in mind or want to work together? I'd love to hear from you.
+      - generic [ref=e383]:
+        - generic [ref=e385]:
+          - generic [ref=e386]:
+            - generic [ref=e387]:
+              - generic [ref=e388]: Name
+              - textbox "Name" [ref=e389]:
+                - /placeholder: Your name
+            - generic [ref=e390]:
+              - generic [ref=e391]: Email
+              - textbox "Email" [ref=e392]:
+                - /placeholder: you@example.com
+          - generic [ref=e393]:
+            - generic [ref=e394]: Message
+            - textbox "Message" [ref=e395]:
+              - /placeholder: Tell me about your project…
+          - button "Send message" [ref=e397]
+        - generic [ref=e402]:
+          - generic [ref=e408]:
+            - paragraph [ref=e409]: Email
+            - link "ryanchristiancastillo0@gmail.com" [ref=e410] [cursor=pointer]:
+              - /url: mailto:ryanchristiancastillo0@gmail.com
+          - generic [ref=e415]:
+            - paragraph [ref=e416]: Phone
+            - link "09059335613" [ref=e417] [cursor=pointer]:
+              - /url: tel:09059335613
+          - generic [ref=e419]:
+            - paragraph [ref=e420]: Find me online
+            - generic [ref=e421]:
+              - link "Github" [ref=e422] [cursor=pointer]:
+                - /url: https://github.com/ryanchristiancastillo0-ai
+              - link "LinkedIn" [ref=e425] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/
+  - contentinfo [ref=e428]:
+    - generic [ref=e429]:
+      - generic [ref=e430]: Ryan castillo
+      - generic [ref=e431]: © 2026 Ryan castillo. All rights reserved.
+      - list [ref=e432]:
+        - listitem [ref=e433]:
+          - link "Github" [ref=e434] [cursor=pointer]:
+            - /url: https://github.com/ryanchristiancastillo0-ai
+        - listitem [ref=e437]:
+          - link "LinkedIn" [ref=e438] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/ryan-christian-castillo-018aa7451/

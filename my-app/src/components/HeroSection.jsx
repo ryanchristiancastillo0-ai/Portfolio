@@ -1,5 +1,5 @@
 import { useState,useRef } from "react";
-import { motion,useScroll,useTransform } from "framer-motion";
+import { motion,useScroll,useTransform,useSpring,useReducedMotion } from "framer-motion";
 import {
   LuArrowRight,
 } from "react-icons/lu";
@@ -11,16 +11,20 @@ import {TypewriterText,RotatingWord,ProfileTiltCard,HireMeModal,ResumeModal} fro
 
 export default function HeroSection() {
   const heroRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const [modalOpen, setModalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: rawProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
+  // Spring-smoothed so the layers glide instead of tracking every wheel tick.
+  const scrollYProgress = useSpring(rawProgress, { stiffness: 90, damping: 26, mass: 0.4 });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -50]);
   const textOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, reduceMotion ? 1 : 0.94]);
 
   return (
     <section
@@ -41,7 +45,7 @@ export default function HeroSection() {
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span className="text-xs font-medium text-[var(--text-muted)]">
-            Available for work
+            Available for internship
           </span>
         </motion.div>
 
@@ -52,7 +56,7 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.05 }}
           className="m-0 text-lg font-medium text-[var(--text-muted)] md:text-xl"
         >
-          Hi, I&apos;m <TypewriterText text="Ryan Christian Castilo" />
+          Hi, I&apos;m <TypewriterText text="Ryan Christian Castillo" />
         </motion.p>
 
         <motion.h1
@@ -108,7 +112,7 @@ export default function HeroSection() {
 
       {/* Scroll parallax only — the card owns its entrance + tilt perspective */}
       <motion.div
-        style={{ y: imageY }}
+        style={{ y: imageY, scale: imageScale }}
         className="flex items-center justify-center md:col-span-5"
       >
         <div className="w-full max-w-[380px]">

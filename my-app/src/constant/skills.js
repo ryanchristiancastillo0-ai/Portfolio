@@ -1,48 +1,44 @@
+// Skills are grouped by area and tied to the work that demonstrates them.
+// No numeric ratings: each row says where the skill was actually used.
+// Keep `evidence` limited to work you personally did and can explain.
 export const SKILLS = [
   {
-    id: "html",
-    label: "HTML",
-    rating: 9,
-    stack: [{ label: "HTML", rating: 9 }],
+    id: "frontend",
+    area: "Frontend",
+    technologies: ["React", "JavaScript", "Tailwind", "HTML", "CSS"],
+    evidence: "Responsive interfaces in PlantAid, PoultryScan, Taskora and VITALIS",
   },
   {
-    id: "css",
-    label: "CSS",
-    rating: 8,
-    stack: [
-      { label: "CSS", rating: 8 },
-      { label: "Tailwind", rating: 8 },
-      { label: "Bootstrap", rating: 6 },
-    ],
+    id: "backend",
+    area: "Backend",
+    technologies: ["Node.js", "Express", "Python", "FastAPI"],
+    // TODO: name the specific APIs / authentication work you implemented.
+    evidence: "FastAPI scan pipeline in PoultryScan, serverless functions and scheduled jobs in PlantAid, Express APIs in Taskora and VITALIS",
   },
   {
-    id: "js",
-    label: "JavaScript",
-    rating: 8,
-    stack: [
-      { label: "JavaScript", rating: 8 },
-      { label: "React", rating: 7 },
-      { label: "Node.js", rating: 7 },
-      { label: "Express", rating: 7 },
-      { label: "Prisma", rating: 6 },
-    ],
+    id: "data",
+    area: "Data",
+    technologies: ["MYSQL", "Prisma", "Firebase"],
+    evidence: "MySQL in PoultryScan and Taskora, Firestore in PlantAid",
   },
   {
-    id: "php",
-    label: "PHP",
-    rating: 6,
-    stack: [
-      { label: "PHP", rating: 6 },
-      { label: "Laravel", rating: 6 },
-    ],
+    id: "testing",
+    area: "Testing",
+    technologies: ["Jest", "Supertest"],
+    // TODO: point to the specific tests you wrote or maintained.
+    evidence: "Backend and frontend test suites in PoultryScan, Node tests in PlantAid, API tests in Taskora",
   },
   {
-    id: "mysql",
-    label: "MYSQL",
-    rating: 6,
-    stack: [
-      { label: "MYSQL", rating: 6 },
-      { label: "Prisma", rating: 6 },
-    ],
+    id: "deployment",
+    area: "Deployment",
+    technologies: ["Vercel", "Render"],
+    // TODO: confirm which deployments/configuration you managed yourself.
+    evidence: "VITALIS frontend on Vercel, PoultryScan on Vercel and Render, PlantAid on Vercel",
+  },
+  {
+    id: "other",
+    area: "Earlier coursework",
+    technologies: ["PHP", "Laravel", "Bootstrap"],
+    evidence: "Stocklivo inventory system",
   },
 ];

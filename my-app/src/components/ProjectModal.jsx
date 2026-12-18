@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
+  LuArrowRight,
   LuArrowUpRight,
   LuChevronLeft,
   LuChevronRight,
@@ -239,6 +241,39 @@ function ProjectDialog({ project, onClose }) {
             </div>
           )}
 
+          {project.caseStudy && (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-5">
+              {project.caseStudy.problem && (
+                <div>
+                  <h3 className="m-0 mb-1.5 text-sm font-semibold text-[var(--text)]">The problem</h3>
+                  <p className="m-0 max-w-prose text-sm leading-relaxed text-[var(--text-muted)]">
+                    {project.caseStudy.problem}
+                  </p>
+                </div>
+              )}
+              {project.caseStudy.role && (
+                <div>
+                  <h3 className="m-0 mb-1.5 text-sm font-semibold text-[var(--text)]">My contribution</h3>
+                  <p className="m-0 max-w-prose text-sm leading-relaxed text-[var(--text-muted)]">
+                    {project.caseStudy.role.summary}
+                  </p>
+                </div>
+              )}
+              {project.caseStudy.challenges?.length > 0 && (
+                <div>
+                  <h3 className="m-0 mb-2 text-sm font-semibold text-[var(--text)]">Technical challenges</h3>
+                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                    {project.caseStudy.challenges.slice(0, 2).map((c) => (
+                      <li key={c.challenge} className="text-sm leading-relaxed text-[var(--text-muted)]">
+                        <span className="font-medium text-[var(--text)]">{c.challenge}</span> {c.solution}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
           <div>
             <h3 className="m-0 mb-2 text-sm font-semibold text-[var(--text)]">
               Built with
@@ -246,14 +281,24 @@ function ProjectDialog({ project, onClose }) {
             <TechBadges tech={project.tech} />
           </div>
 
-          {(hasUrl(project.link) || hasUrl(project.source)) && (
+          {(project.slug || hasUrl(project.link) || hasUrl(project.source)) && (
             <div className="flex flex-wrap gap-3 pt-1">
+              {project.slug && (
+                <Link
+                  to={`/work/${project.slug}`}
+                  onClick={onClose}
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  Read the full case study
+                  <LuArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              )}
               {hasUrl(project.link) && (
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 text-sm font-medium text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border)] px-5 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--bg-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
                 >
                   Live demo
                   <LuArrowUpRight size={15} aria-hidden="true" />

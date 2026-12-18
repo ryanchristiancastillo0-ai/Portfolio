@@ -1,0 +1,5 @@
+[    2881ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ryan-christian-castillo.vercel.app/_vercel/insights/script.js:1
+[    2886ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ https://ryan-christian-castillo.vercel.app/assets/index-GDtEnbbf.js:9
+[    6181ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ryan-christian-castillo.vercel.app/img/vitalis/vitalis3.png:1
+[   16190ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ryan-christian-castillo.vercel.app/img/vitalis/vitalis3.png:1
+[   18360ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://ryan-christian-castillo.vercel.app/img/vitalis/vitalis3.png:1

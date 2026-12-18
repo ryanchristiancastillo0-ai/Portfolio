@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { LuX, LuFileDown } from "react-icons/lu";
+import useDialogA11y from "./useDialogA11y";
 
 // Served from public/resume.
 const RESUME_PDF_PATH = "/resume/Ryan_Christian_Castillo_Resume.pdf";
@@ -17,8 +19,10 @@ async function fileExists(href) {
   }
 }
 
-export default function ResumeModal({ open, onClose }) {
+function ResumeDialog({ onClose }) {
+  const dialogRef = useRef(null);
   const [exportMsg, setExportMsg] = useState("");
+  useDialogA11y(dialogRef, onClose);
 
   const handleExport = async (href, download) => {
     setExportMsg("");
@@ -43,8 +47,6 @@ export default function ResumeModal({ open, onClose }) {
   };
 
   return (
-    <AnimatePresence>
-      {open && (
         <>
           <motion.div
             initial={{ opacity: 0 }}
@@ -60,13 +62,14 @@ export default function ResumeModal({ open, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Resume"
+            aria-labelledby="resume-dialog-title"
             className="fixed left-1/2 top-1/2 z-[70] w-[92%] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 shadow-2xl"
           >
             <div className="mb-5 flex items-center justify-between">
-              <h3 className="m-0 text-lg font-semibold text-[var(--text)]">
+              <h3 id="resume-dialog-title" className="m-0 text-lg font-semibold text-[var(--text)]">
                 Resume
               </h3>
               <button
@@ -75,15 +78,17 @@ export default function ResumeModal({ open, onClose }) {
                 aria-label="Close"
                 className="rounded-full p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
-                <LuX size={18} />
+                <LuX size={18} aria-hidden="true" />
               </button>
             </div>
 
             {/* Resume preview */}
+            {/* tabIndex -1: the embedded PDF viewer would otherwise swallow Tab/Escape. Keyboard users use the Open/Download buttons. */}
             <object
               data={`${RESUME_PDF_PATH}#view=FitH`}
               type="application/pdf"
               aria-label="Resume preview"
+              tabIndex={-1}
               className="h-[52vh] w-full rounded-xl border border-[var(--border)] bg-white"
             >
               <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-gray-800">
@@ -134,7 +139,14 @@ export default function ResumeModal({ open, onClose }) {
             </div>
           </motion.div>
         </>
-      )}
-    </AnimatePresence>
+  );
+}
+
+export default function ResumeModal({ open, onClose }) {
+  return createPortal(
+    <AnimatePresence>
+      {open && <ResumeDialog key="resume" onClose={onClose} />}
+    </AnimatePresence>,
+    document.body
   );
 }

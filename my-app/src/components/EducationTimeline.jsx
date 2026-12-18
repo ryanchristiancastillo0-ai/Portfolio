@@ -1,5 +1,5 @@
 import { useState, } from "react";
-import { motion,animate, AnimatePresence,  } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LuArrowUpRight,
 } from "react-icons/lu";

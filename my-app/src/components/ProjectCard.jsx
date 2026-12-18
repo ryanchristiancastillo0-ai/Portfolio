@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   LuArrowRight,
   LuChevronLeft,
@@ -8,6 +8,7 @@ import {
 } from "react-icons/lu";
 
 import TechBadges from "./TechBadges";
+import useMotionPrefs from "./useMotionPrefs";
 import { getProjectImages } from "../constant/projectUtils";
 
 const AUTOPLAY_MS = 4000;
@@ -15,6 +16,14 @@ const AUTOPLAY_MS = 4000;
 // `duplicate` marks the visual copy used for the seamless loop: it stays
 // clickable for mouse users but is hidden from the tab order and screen readers.
 export default function ProjectCard({ project, onOpen, duplicate = false, className = "" }) {
+  const cardRef = useRef(null);
+  const { amp } = useMotionPrefs();
+  // Screenshot drifts against the page scroll inside its frame; the extra scale
+  // keeps the frame filled at both extremes. Motion values only: no re-renders.
+  const { scrollYProgress } = useScroll({ target: cardRef, offset: ["start end", "end start"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.4 });
+  const shotY = useTransform(smooth, [0, 1], [`${7 * amp}%`, `${-7 * amp}%`]);
+  const shotScale = amp ? 1.16 : 1;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   // Sources that failed to load (404, typo'd path, etc.) — hidden from the slider.
@@ -53,6 +62,7 @@ export default function ProjectCard({ project, onOpen, duplicate = false, classN
 
   return (
     <motion.article
+      ref={cardRef}
       aria-hidden={duplicate || undefined}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
@@ -60,7 +70,7 @@ export default function ProjectCard({ project, onOpen, duplicate = false, classN
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      className={`group relative block shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] transition-colors hover:border-[var(--border-strong)] has-[.card-open:focus-visible]:outline has-[.card-open:focus-visible]:outline-2 has-[.card-open:focus-visible]:outline-[var(--accent)] ${
+      className={`group relative block shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] transition-[border-color,box-shadow] duration-300 hover:border-[var(--border-strong)] hover:shadow-[0_16px_36px_-18px_var(--shadow)] has-[.card-open:focus-visible]:outline has-[.card-open:focus-visible]:outline-2 has-[.card-open:focus-visible]:outline-[var(--accent)] ${
         isLarge ? "w-[380px] md:w-[440px]" : "w-[300px] md:w-[340px]"
       } ${className}`}
     >
@@ -80,6 +90,7 @@ export default function ProjectCard({ project, onOpen, duplicate = false, classN
           </div>
         )}
 
+        <motion.div style={{ y: shotY, scale: shotScale }} className="absolute inset-0">
         {images.map((src, i) => {
           const isActive = i === index;
           return (
@@ -101,6 +112,7 @@ export default function ProjectCard({ project, onOpen, duplicate = false, classN
             </div>
           );
         })}
+        </motion.div>
 
         {isSlider && (
           <>
