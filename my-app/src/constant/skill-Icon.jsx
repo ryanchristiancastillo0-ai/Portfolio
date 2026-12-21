@@ -16,26 +16,37 @@ import {
   SiPython,
   SiFastapi,
   SiFirebase,
+  SiGit,
+  SiGithub,
+  SiGooglegemini,
+  SiOnnx,
 } from "react-icons/si";
 import { FaCss3Alt } from "react-icons/fa6";
+import { Wrench } from "lucide-react";
 
 export const SKILL_ICONS = {
+  // Icon for the "Tools & Testing" group card in the Technical Skills section.
+  "Tools & Testing": { Icon: Wrench, color: "var(--accent)" },
   HTML: { Icon: SiHtml5, color: "#e34f26" },
   CSS: { Icon: FaCss3Alt, color: "#1572b6" },
   JavaScript: { Icon: SiJavascript, color: "#f7df1e" },
   PHP: { Icon: SiPhp, color: "#777bb4" },
-  Tailwind: { Icon: SiTailwindcss, color: "#38bdf8" },
+  "Tailwind CSS": { Icon: SiTailwindcss, color: "#38bdf8" },
   Bootstrap: { Icon: SiBootstrap, color: "#7952b3" },
   React: { Icon: SiReact, color: "#61dafb" },
   "Node.js": { Icon: SiNodedotjs, color: "#5fa04e" },
-  Express: { Icon: SiExpress, color: "var(--text)" },
+  "Express.js": { Icon: SiExpress, color: "var(--text)" },
   Prisma: { Icon: SiPrisma, color: "#5a67d8" },
   Laravel: { Icon: SiLaravel, color: "#ff2d20" },
-MYSQL: { Icon: SiMysql, color: "#4479A1" },
+  MySQL: { Icon: SiMysql, color: "#4479A1" },
   Jest: { Icon: SiJest, color: "#c21325" },
   Vercel: { Icon: SiVercel, color: "var(--text)" },
   Render: { Icon: SiRender, color: "var(--text)" },
   Python: { Icon: SiPython, color: "#3776ab" },
   FastAPI: { Icon: SiFastapi, color: "#009688" },
   Firebase: { Icon: SiFirebase, color: "#ffca28" },
+  Git: { Icon: SiGit, color: "#f05032" },
+  GitHub: { Icon: SiGithub, color: "var(--text)" },
+  Gemini: { Icon: SiGooglegemini, color: "#4285f4" },
+  "ONNX Runtime": { Icon: SiOnnx, color: "#005ced" },
 };

@@ -126,8 +126,7 @@ const RAW = [
     brand: { color: "#1fa36a", tint: "#10231b", label: "Green and gold" },
     live: "https://usal-tabulation.vercel.app",
     source: "",
-    tech: ["Web application", "Weighted scoring", "Rank-sum", "Kendall's W", "AI providers",
-       "React", "Node.js", "Express", "MYSQL"],
+    tech: ["React", "Node.js", "Express.js", "MySQL", "Weighted scoring", "Rank-sum", "Kendall's W", "AI providers"],
     highlights: [
       "Weighted criteria that must total 100%",
       "Per-judge totals and ranks computed as scores are entered",
@@ -215,7 +214,7 @@ const RAW = [
     brand: { color: "#14532d", tint: "#102316", label: "Deep green" },
     live: "https://poultry-scan.vercel.app",
     source: "",
-    tech: ["React", "FastAPI","Python",, "MYSQL", "ONNX Runtime", "MySQL", "Gemini", "OpenRouter"],
+    tech: ["React", "FastAPI", "Python", "MySQL", "ONNX Runtime", "Gemini", "OpenRouter"],
     highlights: [
       "On-device detection in the browser with live framing guidance",
       "Local verification that each detected box is really a chicken",
@@ -427,16 +426,161 @@ const RAW = [
   },
 ];
 
-// Card/modal fields used by ProjectCard and ProjectModal.
-export const PROJECTS = RAW.map((p) => ({
-  ...p,
-  title: p.name,
-  tag: `${p.kind} · ${p.category}`,
-  link: p.live,
-  features: p.highlights,
-  img: p.screens.map((x) => x.src),
-  alt: p.screens[0].alt,
-  span: "large",
-}));
+// ---------------------------------------------------------------------------
+// Concise, recruiter-facing copy. This is what the home page and the project
+// pages render. The long-form material in RAW above (problem statements,
+// architecture, stack inventories, testing notes) is kept as reference data for
+// interviews and is intentionally not displayed.
+//
+// contribution.points — only what is verified. Empty means "not confirmed yet";
+//                       the page then shows contribution.note instead.
+// contribution.draft  — unverified suggestions, never rendered. Move lines into
+//                       `points` once you have confirmed them.
+// gallery             — [index into `screens`, short caption].
+// ---------------------------------------------------------------------------
+const PAGE = {
+  vitalis: {
+    classification: "Academic Capstone",
+    blurb:
+      "A fitness web application that combines workout tracking, nutrition monitoring, GPS activity tracking, and AI-assisted coaching in one installable platform with camera-based exercise tracking.",
+    cardTech: ["React", "Express.js", "MySQL", "Prisma"],
+    headerTech: ["React", "Express.js", "MySQL", "Prisma", "MediaPipe"],
+    overview:
+      "VITALIS brings fitness tracking into one app instead of several single-purpose ones. Users set a goal, follow a training plan, log workouts and meals, record runs on a GPS map, and get coaching based on their own data. It is built as an installable web app so it works on a phone, where the camera and GPS are.",
+    features: [
+      "Camera workout tracking with repetition counting",
+      "Meal logging by camera scan, gallery upload or manual entry",
+      "GPS activity map with live distance and pace",
+      "AI coach that falls back gracefully when AI services are unavailable",
+    ],
+    contribution: {
+      note: "VITALIS was built as a team capstone project. I'm happy to walk through my specific responsibilities in an interview.",
+      points: [],
+      draft: [
+        "Developed responsive interfaces using React.",
+        "Built Express.js API endpoints backed by MySQL and Prisma.",
+        "Integrated the AI coach and camera-based exercise tracking.",
+      ],
+    },
+    gallery: [
+      [1, "Nutrition: calorie tracker and meal scan"],
+      [2, "Activity map: live GPS, distance and pace"],
+      [3, "Plans: structured programs by level and goal"],
+      [4, "Profile: goals and body metrics"],
+    ],
+    highlights:
+      "AI services can be slow, rate-limited or unavailable. The coach applies a daily quota, falls back between models and caches responses, and without AI keys the app uses a static fallback instead of failing. Camera exercise tracking runs in the browser, using pose detection to count repetitions. Delivered and deployed as an academic capstone; production usage has not been measured.",
+  },
+  tabulation: {
+    classification: "Freelance Project",
+    blurb:
+      "A judging and tabulation system that simplifies competition scoring through configurable criteria, weighted scores, and automated rankings for school events.",
+    cardTech: ["React", "Node.js", "Express.js", "MySQL"],
+    headerTech: ["React", "Node.js", "Express.js", "MySQL"],
+    overview:
+      "Tabulation replaces paper score sheets and spreadsheets at school events. Administrators set up contests, criteria, judges and contestants, and each judge scores on their own screen. The system computes weighted totals and rankings as scores come in, so results are ready as soon as the last judge submits.",
+    features: [
+      "Criteria with weights that must total 100%",
+      "Judge scoring screen with live totals and ranks",
+      "Average-based and rank-sum ranking",
+      "AI-generated judge screens, separate from official scoring",
+    ],
+    contribution: {
+      note: "Built as a freelance project for school events at USAL. I'm happy to walk through my specific responsibilities in an interview.",
+      points: [],
+      draft: [
+        "Developed the admin and judge interfaces using React.",
+        "Developed configurable scoring and ranking logic.",
+        "Built the Node.js and Express.js API with a MySQL database.",
+      ],
+    },
+    gallery: [
+      [0, "Judge terminal: weighted criteria, total and rank"],
+      [1, "Admin overview: contestants, judges and criteria"],
+      [2, "AI prompt: provider selection and theme presets"],
+      [3, "AI prompt: criteria generation for a contest"],
+    ],
+    highlights:
+      "Official results must be reproducible, so ranking is plain arithmetic on stored scores. AI is limited to generating the judge screen and summarizing results, and it never changes a score or rank. Criteria, weights and the judge screen theme are configured per contest rather than hard-coded, so one system fits debates, pageants and dance contests.",
+  },
+  poultryscan: {
+    classification: "Freelance Project",
+    blurb:
+      "An AI-assisted poultry assessment application that helps users identify visible health concerns from phone photos and monitor poultry records.",
+    cardTech: ["React", "Python", "FastAPI", "MySQL"],
+    headerTech: ["React", "Python", "FastAPI", "MySQL", "ONNX Runtime"],
+    overview:
+      "PoultryScan gives a farmer or inspector a quick, structured look at birds using only a phone. It guides the photo capture, finds the chickens, checks that the image is good enough, and returns per-bird results with a clear status. Weight, fat and oil figures are visual estimates, not measurements.",
+    features: [
+      "Guided camera scan for one bird or a group",
+      "Image quality and distance checks before analysis",
+      "AI-assisted visual assessment with an explicit “unclear” result",
+      "Dashboard of recent scans and alerts",
+    ],
+    contribution: {
+      note: "",
+      points: [
+        "Developed the React PWA frontend with guided camera capture and on-device chicken detection.",
+        "Built the FastAPI backend scan pipeline: image validation, detection checks and AI provider fallback.",
+        "Implemented the rule-based weight, oil and market-readiness logic.",
+        "Wrote automated backend and frontend tests, and deployed on Vercel and Render.",
+      ],
+      draft: [],
+    },
+    gallery: [
+      [0, "Landing page: photo-based poultry screening"],
+      [1, "Dashboard: scans, health rate and alerts"],
+      [2, "Scan result: detected bird with estimates"],
+    ],
+    highlights:
+      "AI providers can hit quota limits or fail, and photos are often unclear. A provider chain with fallback and a bounded retry keeps scans completing when local evidence is enough, and anything the system cannot establish is reported as “unclear” instead of guessed. Image quality and distance are validated before processing. The app does not claim diagnostic accuracy.",
+  },
+  plantaid: {
+    classification: "Freelance Project",
+    blurb:
+      "A plant care application that identifies plants from photos, assesses visible plant health, and schedules weather-aware care reminders.",
+    cardTech: ["React", "Firebase", "Vercel", "Gemini"],
+    headerTech: ["React", "Firebase", "Vercel", "Plant.id", "Gemini"],
+    overview:
+      "PlantAid is built around one idea: the app should create the work, not the user. Scan or search for a plant, read its care guide, and save it to a digital garden. The app generates watering, feeding and pest-check tasks from the guide, then adjusts them to the weather forecast and sends reminders.",
+    features: [
+      "Plant identification from a photo",
+      "Visible plant health assessment",
+      "Care tasks generated automatically",
+      "Watering moved when rain is forecast",
+    ],
+    contribution: {
+      note: "",
+      points: [
+        "Developed the React application and its responsive interface.",
+        "Integrated Firebase authentication and Firestore for garden data.",
+        "Built serverless functions that proxy third-party APIs and keep keys on the server.",
+        "Developed weather-aware care scheduling and covered it with Node tests.",
+      ],
+      draft: [],
+    },
+    gallery: [
+      [0, "Today: forecast, insight and My Plants"],
+      [1, "Scan result: identification and health status"],
+    ],
+    highlights:
+      "When rain is forecast, a daily server job moves watering tasks and labels them as moved due to rain. A plant is called healthy only from positive evidence: an empty reply, a timeout or poor image quality becomes “not assessed”. Third-party API keys were moved off the client into serverless proxies.",
+  },
+};
+
+export const PROJECTS = RAW.map((p) => {
+  const page = PAGE[p.slug];
+  const all = page.gallery.map(([i, caption]) => ({ ...p.screens[i], caption }));
+  // The header already shows the cover, so the gallery leaves it out whenever
+  // three or more other screenshots remain; short galleries keep every image.
+  const others = all.filter((g) => g.src !== p.cover.src);
+  return {
+    ...p,
+    ...page,
+    title: p.name,
+    link: p.live,
+    gallery: others.length >= 3 ? others : all,
+  };
+});
 
 export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug);

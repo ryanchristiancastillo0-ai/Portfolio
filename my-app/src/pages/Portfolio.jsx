@@ -1,18 +1,15 @@
-
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import {TopNavBar,HeroSection,SkillsSection,ProjectsSection,EducationTimeline,ContactSection,SiteFooter,DotGridBackground} from '../components/index'
-
-
 
 export default function Portfolio() {
   const { hash, key } = useLocation();
   const first = useRef(true);
 
-  // Arriving from a case study jumps straight to the requested section
+  // Arriving from a project page jumps straight to the requested section
   // (#work, #contact, ...). The home page starts at the top otherwise.
   useEffect(() => {
-    document.title = "Ryan Christian Castillo · Full-Stack Developer";
+    document.title = "Ryan Christian Castillo · Full-Stack Web Developer";
     const target = hash ? document.querySelector(hash) : null;
     const behavior = first.current ? "instant" : "smooth";
     first.current = false;
@@ -24,13 +21,13 @@ export default function Portfolio() {
     <div className="relative min-h-screen bg-[var(--bg)] font-sans text-[var(--text)]">
       {/* Decorative hero background. Sits before <main> in the DOM and has no
           z-index, so content paints above it without creating a new stacking
-          context (modals inside <main> must still layer over the fixed nav). */}
+          context. */}
       <DotGridBackground />
       <TopNavBar />
       <main className="relative mx-auto w-full max-w-[1200px] px-6 pb-20 pt-28 md:px-10">
         <HeroSection />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <EducationTimeline />
         <ContactSection />
       </main>
@@ -38,8 +35,3 @@ export default function Portfolio() {
     </div>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Portfolio — default export, wraps everything in the theme provider
-// ---------------------------------------------------------------------------
-

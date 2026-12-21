@@ -46,14 +46,32 @@ function useActiveSection() {
 
   useEffect(() => {
     if (!isHome) return;
-    const els = NAV_LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // The active section is the last one whose top has reached the nav; at the
+    // very bottom of the page the last section wins (short sections such as
+    // Education would otherwise never highlight).
+    const compute = () => {
+      const { scrollY, innerHeight } = window;
+      const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      let current = NAV_LINKS[0].href;
+      for (const l of NAV_LINKS) {
+        const el = document.querySelector(l.href);
+        if (el && el.getBoundingClientRect().top <= 140) current = l.href;
+      }
+      const next = atBottom ? NAV_LINKS[NAV_LINKS.length - 1].href : current;
+      setActive(next);
+      // Keep the address bar in step with the section on screen. replaceState
+      // (with the router's own state) avoids scroll jumps and history spam.
+      if (window.location.hash !== next) {
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${next}`);
+      }
+    };
+    compute();
+    window.addEventListener("scroll", compute, { passive: true });
+    window.addEventListener("resize", compute);
+    return () => {
+      window.removeEventListener("scroll", compute);
+      window.removeEventListener("resize", compute);
+    };
   }, [isHome]);
 
   return isHome ? active : "#work";
@@ -108,7 +126,7 @@ export default function TopNavBar() {
             href="#contact"
             className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            Let&apos;s talk
+            Let&apos;s Connect
           </SectionLink>
         </div>
 
@@ -160,7 +178,7 @@ export default function TopNavBar() {
                   onNavigate={() => setTimeout(() => setOpen(false), 400)}
                   className="mt-1 inline-block rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)]"
                 >
-                  Let&apos;s talk
+                  Let&apos;s Connect
                 </SectionLink>
               </li>
             </ul>

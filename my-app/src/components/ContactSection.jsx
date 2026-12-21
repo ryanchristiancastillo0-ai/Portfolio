@@ -53,15 +53,16 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="mt-28 border-t border-[var(--border)] pt-16">
+    <section id="contact" className="mt-28 scroll-mt-24 border-t border-[var(--border)] pt-16">
       <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="m-0 text-3xl font-semibold tracking-tight text-[var(--text)] md:text-4xl">
-            Let&apos;s Talk
+            Let&apos;s Connect
           </h2>
-          <p className="mt-3 max-w-md text-sm text-[var(--text-muted)]">
-            Have a project in mind or want to work together? I&apos;d love to
-            hear from you.
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-muted)]">
+            I&apos;m currently looking for an internship opportunity where I can
+            contribute to a development team, apply my technical skills, and
+            learn from experienced developers.
           </p>
         </div>
       </Reveal>
@@ -148,7 +149,7 @@ export default function ContactSection() {
                 id="contact-message"
                 name="message"
                 rows={5}
-                placeholder="Tell me about your project…"
+                placeholder="Write your message…"
                 value={values.message}
                 onChange={handleChange}
                 aria-invalid={Boolean(errors.message)}

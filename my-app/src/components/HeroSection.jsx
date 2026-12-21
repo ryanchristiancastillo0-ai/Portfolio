@@ -4,7 +4,7 @@ import {
   LuArrowRight,
 } from "react-icons/lu";
 
-import {TypewriterText,RotatingWord,ProfileTiltCard,HireMeModal,ResumeModal} from './index'
+import {TypewriterText,ProfileTiltCard,ResumeModal} from './index'
 
 
 
@@ -12,7 +12,6 @@ import {TypewriterText,RotatingWord,ProfileTiltCard,HireMeModal,ResumeModal} fro
 export default function HeroSection() {
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
-  const [modalOpen, setModalOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const { scrollYProgress: rawProgress } = useScroll({
     target: heroRef,
@@ -45,7 +44,7 @@ export default function HeroSection() {
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span className="text-xs font-medium text-[var(--text-muted)]">
-            Available for internship
+            Open to Internship Opportunities
           </span>
         </motion.div>
 
@@ -56,7 +55,7 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.05 }}
           className="m-0 text-lg font-medium text-[var(--text-muted)] md:text-xl"
         >
-          Hi, I&apos;m <TypewriterText text="Ryan Christian Castillo" />
+          Hi, I&apos;m <TypewriterText text="Ryan Christian G. Castillo" />
         </motion.p>
 
         <motion.h1
@@ -66,11 +65,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="m-0 text-4xl font-semibold leading-[1.1] tracking-tight text-[var(--text)] md:text-6xl"
         >
-          <RotatingWord words={["Backend", "Frontend"]} /> Web Developer
-          <br />
-          building{" "}
-          <span className="text-[var(--accent)]">clean, reliable</span>{" "}
-          products.
+          <span className="text-[var(--accent)]">Full-Stack</span> Web Developer
         </motion.h1>
 
         <motion.p
@@ -78,11 +73,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-lg text-base leading-relaxed text-[var(--text-muted)] md:text-lg"
+          className="m-0 max-w-lg text-base leading-relaxed text-[var(--text-muted)] md:text-lg"
         >
-          I build responsive web applications while continuously learning
-          modern web development, from designing user interfaces to building
-          backend functionality.
+          A fourth-year IT student building web applications with React,
+          Node.js, PHP, and MySQL. I&apos;m currently seeking an internship where
+          I can contribute to real-world projects and grow as a developer.
         </motion.p>
 
         <motion.div
@@ -93,10 +88,14 @@ export default function HeroSection() {
         >
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() =>
+              document
+                .querySelector("#work")
+                ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
+            }
             className="flex min-h-11 items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            Hire me
+            View Projects
             <LuArrowRight size={16} aria-hidden="true" />
           </button>
 
@@ -105,7 +104,7 @@ export default function HeroSection() {
             onClick={() => setResumeOpen(true)}
             className="min-h-11 rounded-full border border-[var(--accent)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text)] shadow-sm transition-all duration-300 hover:bg-[var(--bg-subtle)] hover:scale-105 hover:shadow-md active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            View resume
+            View Resume
           </button>
         </motion.div>
       </motion.div>
@@ -113,14 +112,13 @@ export default function HeroSection() {
       {/* Scroll parallax only — the card owns its entrance + tilt perspective */}
       <motion.div
         style={{ y: imageY, scale: imageScale }}
-        className="flex items-center justify-center md:col-span-5"
+        className="order-first flex items-center justify-center md:order-none md:col-span-5"
       >
         <div className="w-full max-w-[380px]">
           <ProfileTiltCard />
         </div>
       </motion.div>
 
-      <HireMeModal open={modalOpen} onClose={() => setModalOpen(false)} />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );

@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
 
 
 
 export default function TypewriterText({ text = "Your Name", speed = 90, startDelay = 400 }) {
+  const reduce = useReducedMotion();
   const [displayed, setDisplayed] = useState("");
 
   useEffect(() => {
@@ -10,6 +12,10 @@ export default function TypewriterText({ text = "Your Name", speed = 90, startDe
     let timeoutId;
     let intervalId;
 
+    if (reduce) {
+      setDisplayed(text);
+      return;
+    }
     setDisplayed("");
 
     timeoutId = setTimeout(() => {
@@ -24,12 +30,13 @@ export default function TypewriterText({ text = "Your Name", speed = 90, startDe
       clearTimeout(timeoutId);
       clearInterval(intervalId);
     };
-  }, [text, speed, startDelay]);
+  }, [text, speed, startDelay, reduce]);
 
   return (
     <span className="inline-flex items-center text-[var(--accent)]">
-      {displayed}
-      <span className="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-[var(--accent)]" />
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{displayed}</span>
+      <span aria-hidden="true" className="ml-0.5 inline-block h-[1em] w-[2px] motion-safe:animate-pulse bg-[var(--accent)]" />
     </span>
   );
 }
